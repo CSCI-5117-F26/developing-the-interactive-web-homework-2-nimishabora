@@ -1,5 +1,6 @@
 <script>
 	import { resolve } from '$app/paths';
+	import checklistIcon from '#lib/assets/checklist.svg';
 </script>
 
 <svelte:head>
@@ -7,9 +8,7 @@
 </svelte:head>
 
 <main class="not-found">
-	<a class="wordmark" href={resolve('/')}><span>t</span> taskwell</a>
-	<p class="section-kicker">A WRONG TURN, THAT'S ALL</p>
-	<h1>That page isn't<br /><em>on the list.</em></h1>
-	<p>It may have moved, or it may never have been here.</p>
-	<a class="button button-dark" href={resolve('/todos')}>Back to my tasks <span>↗</span></a>
+	<a class="wordmark" href={resolve('/')}><img src={checklistIcon} alt="" /> Taskwell</a>
+	<h1>Page not found</h1>
+	<a class="button button-dark" href={resolve('/todos')}>Back to my tasks</a>
 </main>

@@ -1,12 +1,15 @@
-import { building } from '$app/environment';
-import { env } from '$env/dynamic/private';
 import { MongoClient } from 'mongodb';
-
-const uri = env.MONGODB_URI;
-
-if (!uri && !building) {
-	throw new Error('MONGODB_URI must be set before the application can run.');
+const client = new MongoClient("mongodb+srv://nimishabora_db_user:<db_password>@todoapp.fgmewmt.mongodb.net/");
+export async function connectToMongoDB() {
+  try {
+    await client.connect();
+    console.log("You successfully connected to MongoDB!");
+    return client;
+  } catch (err) {
+    console.dir(err);
+  }
 }
-
-const client = new MongoClient(uri ?? 'mongodb://127.0.0.1:27017');
-export const database = client.db(env.MONGODB_DATABASE ?? 'taskwell');
+// Call this only when your application terminates
+export async function disconnectFromMongoDB() {
+  await client.close();
+}

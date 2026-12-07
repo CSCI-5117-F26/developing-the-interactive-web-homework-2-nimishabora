@@ -1,10 +1,23 @@
-import { building } from '$app/environment';
-import { svelteKitHandler } from 'better-auth/svelte-kit';
-import { auth } from '#lib/auth.js';
+import { redirect } from '@sveltejs/kit';
+
+const demoCookie = 'taskwell-demo-session';
 
 export async function handle({ event, resolve }) {
-	const session = await auth.api.getSession({ headers: event.request.headers });
-	event.locals.user = session?.user ?? null;
+	const signedIn = event.cookies.get(demoCookie) === 'demo';
+	event.locals.user = signedIn ? { name: 'Demo User' } : null;
 
-	return svelteKitHandler({ event, resolve, auth, building });
+	if (
+		!signedIn &&
+		(event.url.pathname === '/todos' ||
+			event.url.pathname === '/done' ||
+			event.url.pathname.startsWith('/todo/'))
+	) {
+		redirect(303, '/');
+	}
+
+	if (signedIn && event.url.pathname === '/') {
+		redirect(303, '/todos');
+	}
+
+	return resolve(event);
 }

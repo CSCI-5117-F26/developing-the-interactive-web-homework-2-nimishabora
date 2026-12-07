@@ -1,16 +1,17 @@
 <script>
-	import TaskDashboard from '#lib/components/TaskDashboard.svelte';
-
-	let { data, form } = $props();
+	import TaskList from '#lib/components/TaskList.svelte';
+	import Workspace from '#lib/components/Workspace.svelte';
 </script>
 
-<TaskDashboard
-	user={data.user}
-	title={data.title}
-	activeNav={data.activeNav}
-	tasks={data.tasks}
-	categories={data.categories}
-	showComposer={true}
-	showCategoryManager={true}
-	{form}
-/>
+<svelte:head>
+	<title>My tasks — Taskwell</title>
+</svelte:head>
+
+<Workspace activeNav="todos">
+	<section class="page-content">
+		<div class="page-heading">
+			<h1>My tasks</h1>
+		</div>
+		<TaskList />
+	</section>
+</Workspace>
