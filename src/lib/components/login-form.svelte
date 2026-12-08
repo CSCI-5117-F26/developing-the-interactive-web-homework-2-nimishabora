@@ -27,17 +27,17 @@
 			</p>
 		</div>
 		<Field>
-			<FieldLabel for="email-{id}">Email</FieldLabel>
-			<Input id="email-{id}" type="email" placeholder="m@example.com" required />
+			<FieldLabel for={`email-${id}`}>Email</FieldLabel>
+			<Input id={`email-${id}`} type="email" placeholder="m@example.com" required />
 		</Field>
 		<Field>
 			<div class="flex items-center">
-				<FieldLabel for="password-{id}">Password</FieldLabel>
+				<FieldLabel for={`password-${id}`}>Password</FieldLabel>
 				<a href="##" class="ms-auto text-sm underline-offset-4 hover:underline">
 					Forgot your password?
 				</a>
 			</div>
-			<Input id="password-{id}" type="password" required />
+			<Input id={`password-${id}`} type="password" required />
 		</Field>
 		<Field>
 			<Button type="submit">Login</Button>

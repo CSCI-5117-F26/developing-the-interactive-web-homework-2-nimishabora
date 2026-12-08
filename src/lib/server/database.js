@@ -1,15 +1,22 @@
+import { MONGODB_DATABASE, MONGODB_URI } from '$app/env/private';
 import { MongoClient } from 'mongodb';
-const client = new MongoClient("mongodb+srv://nimishabora_db_user:<db_password>@todoapp.fgmewmt.mongodb.net/");
-export async function connectToMongoDB() {
-  try {
-    await client.connect();
-    console.log("You successfully connected to MongoDB!");
-    return client;
-  } catch (err) {
-    console.dir(err);
-  }
+
+if (!MONGODB_URI) {
+	throw new Error('MONGODB_URI must be set in the environment.');
 }
-// Call this only when your application terminates
+
+if (!MONGODB_DATABASE) {
+	throw new Error('MONGODB_DATABASE must be set in the environment.');
+}
+
+export const mongoClient = new MongoClient(MONGODB_URI);
+export const database = mongoClient.db(MONGODB_DATABASE);
+
+export async function connectToMongoDB() {
+	await mongoClient.connect();
+	return mongoClient;
+}
+
 export async function disconnectFromMongoDB() {
-  await client.close();
+	await mongoClient.close();
 }
