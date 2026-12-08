@@ -8,6 +8,12 @@ export const auth = betterAuth({
   database: mongodbAdapter(db, {
     client:mongo_client,
   }),
+
+  trustedOrigins: [
+    "http://localhost:5173",
+    "http://localhost:5174",
+    "https://*.vercel.app",
+  ],
   
   advanced: {
     database: {
