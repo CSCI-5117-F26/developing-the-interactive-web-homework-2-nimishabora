@@ -13,6 +13,26 @@ if (!MONGODB_DATABASE) {
 }
 
 export const EJSON = BSON.EJSON;
-export const mongo_client = new MongoClient(connectionUri);
-attachDatabasePool(mongo_client);
-export const db = mongo_client.db(MONGODB_DATABASE);
+
+const mongoCacheKey = Symbol.for('taskwell.mongo');
+const globalWithMongo = globalThis;
+let mongoState = globalWithMongo[mongoCacheKey];
+
+if (mongoState) {
+	if (mongoState.connectionUri !== connectionUri || mongoState.databaseName !== MONGODB_DATABASE) {
+		throw new Error('MongoDB configuration changed. Restart the development server to reconnect.');
+	}
+} else {
+	const client = new MongoClient(connectionUri);
+	attachDatabasePool(client);
+	mongoState = {
+		connectionUri,
+		databaseName: MONGODB_DATABASE,
+		client,
+		database: client.db(MONGODB_DATABASE)
+	};
+	globalWithMongo[mongoCacheKey] = mongoState;
+}
+
+export const mongo_client = mongoState.client;
+export const db = mongoState.database;

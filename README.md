@@ -1,21 +1,30 @@
 # Taskwell
 
-Taskwell is a SvelteKit to-do app prototype. It includes a demo sign-in, a protected task workspace, and task creation, editing, and completion flows.
+Taskwell is a SvelteKit to-do app with Better Auth email/password accounts and MongoDB-backed, per-user tasks and categories.
 
 ## Run locally
+
+Set these environment variables in `.env`:
+
+- `MONGODB_URI` or `MONGO_MONGODB_URI`
+- `MONGODB_DATABASE`
+- `BETTER_AUTH_SECRET` (use a unique secret of at least 32 characters)
+- `BETTER_AUTH_URL` (optional; for example, `http://localhost:5173`)
 
 ```sh
 npm install
 npm run dev
 ```
 
-Open the local URL and choose **Continue with demo account** to enter the workspace.
+Open the local URL to create an account or sign in.
 
-## Prototype limitations
+## Features
 
-- Sign-in is a demo-only cookie, not single sign-on. Do not use it to protect real user data.
-- Tasks are stored in the browser's `localStorage`, not MongoDB. They are only available in the same browser profile and can be cleared by the user.
-- For a deployable app with real accounts and private data, replace the demo sign-in and browser storage with the requested authentication provider and server-side database.
+- Tasks and categories are stored in MongoDB and scoped to the signed-in user.
+- Create categories on **My tasks**, then filter active and completed tasks by category.
+- Assign or change a task's category from its edit page.
+- Deleting a category does not delete its tasks.
+- All data routes are SvelteKit endpoints; the app does not use a separately hosted API.
 
 ## Validate
 

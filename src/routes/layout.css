@@ -116,6 +116,57 @@ a {
 	font-size: 12px;
 }
 
+.auth-form {
+	display: grid;
+	max-width: 380px;
+	gap: 10px;
+}
+
+.auth-form label {
+	margin-top: 6px;
+	color: #53594f;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.auth-form input {
+	width: 100%;
+	min-height: 42px;
+	padding: 10px 12px;
+	background: white;
+	border: 1px solid var(--line);
+	border-radius: 4px;
+	font-size: 14px;
+}
+
+.auth-form input:focus,
+.category-form input:focus,
+.edit-card select:focus {
+	border-color: #87977d;
+	outline: 2px solid #e1e9da;
+}
+
+.auth-form .button {
+	margin-top: 8px;
+}
+
+.auth-switch {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px !important;
+}
+
+.auth-switch button {
+	padding: 0;
+	color: #43523d;
+	background: transparent;
+	border: 0;
+	cursor: pointer;
+	font: inherit;
+	text-decoration: underline;
+}
+
 .workspace {
 	display: grid;
 	min-height: 100vh;
@@ -223,6 +274,101 @@ a {
 
 .composer input::placeholder {
 	color: #888d84;
+}
+
+.category-section {
+	margin-bottom: 30px;
+	padding: 16px;
+	background: #fff;
+	border: 1px solid var(--line);
+	border-radius: 6px;
+}
+
+.category-heading {
+	margin-bottom: 12px;
+}
+
+.category-heading h2 {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.category-form {
+	display: flex;
+	gap: 8px;
+}
+
+.category-form input,
+.edit-card select {
+	min-width: 0;
+	padding: 10px 12px;
+	border: 1px solid var(--line);
+	border-radius: 4px;
+	background: white;
+	font-size: 13px;
+}
+
+.category-form input {
+	flex: 1;
+}
+
+.category-form .button {
+	min-height: 38px;
+	flex: 0 0 auto;
+}
+
+.category-list {
+	display: grid;
+	gap: 2px;
+	margin: 14px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.category-list li {
+	display: flex;
+	min-height: 38px;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	border-top: 1px solid #eef0eb;
+}
+
+.category-list a,
+.category-view-link a {
+	color: #43523d;
+	font-size: 13px;
+}
+
+.category-list a:hover,
+.category-view-link a:hover {
+	text-decoration: underline;
+}
+
+.category-delete {
+	padding: 6px 8px;
+	color: #777d73;
+	background: transparent;
+	border: 0;
+	border-radius: 4px;
+	cursor: pointer;
+	font-size: 12px;
+}
+
+.category-delete:hover {
+	color: #a34436;
+	background: #f8eeeb;
+}
+
+.category-empty {
+	margin: 12px 0 0;
+	color: #777d73;
+	font-size: 13px;
+}
+
+.category-view-link {
+	margin: -10px 0 20px;
 }
 
 .composer .button {
@@ -362,6 +508,10 @@ a {
 	resize: vertical;
 }
 
+.edit-card select {
+	width: 100%;
+}
+
 .success-message {
 	margin: 0;
 	color: #526d44;
@@ -445,5 +595,10 @@ a {
 
 	.page-content {
 		padding: 32px 18px 48px;
+	}
+
+	.category-form {
+		align-items: stretch;
+		flex-direction: column;
 	}
 }

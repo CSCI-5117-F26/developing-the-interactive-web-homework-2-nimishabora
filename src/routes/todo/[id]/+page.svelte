@@ -8,29 +8,35 @@
 	let taskId = $derived(page.params.id);
 	let task = $derived(store.tasks.find((item) => item.id === taskId));
 	let text = $state('');
+	let categoryId = $state('');
 	let message = $state('');
 	let saved = $state(false);
 
 	$effect(() => {
-		if (task) text = task.text;
+		if (task) {
+			text = task.text;
+			categoryId = store.categories.some((category) => category.id === task.categoryId)
+				? task.categoryId
+				: '';
+		}
 	});
 
-	function save(event) {
+	async function save(event) {
 		event.preventDefault();
 		message = '';
 		saved = false;
 		try {
-			store.update(taskId, text);
+			await store.update(taskId, { text, categoryId: categoryId || null });
 			saved = true;
 		} catch (error) {
 			message = error.message;
 		}
 	}
 
-	function toggleDone() {
+	async function toggleDone() {
 		message = '';
 		try {
-			store.toggle(taskId);
+			await store.toggle(taskId);
 		} catch (error) {
 			message = error.message;
 		}
@@ -56,6 +62,13 @@
 			<form class="edit-card" onsubmit={save}>
 				<label for="task-text">TASK</label>
 				<textarea id="task-text" bind:value={text} maxlength="5000" required></textarea>
+				<label for="task-category">CATEGORY</label>
+				<select id="task-category" bind:value={categoryId}>
+					<option value="">No category</option>
+					{#each store.categories as category (category.id)}
+						<option value={category.id}>{category.name}</option>
+					{/each}
+				</select>
 				{#if message}<p class="form-error" role="alert">{message}</p>{/if}
 				{#if saved}<p class="success-message" role="status">Your changes are saved.</p>{/if}
 				<div class="edit-actions">

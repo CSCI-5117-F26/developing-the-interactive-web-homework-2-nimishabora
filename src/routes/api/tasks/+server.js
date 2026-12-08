@@ -30,10 +30,20 @@ export async function POST({ request, locals }) {
 		return json({ message: 'Task text must be between 1 and 5,000 characters.' }, { status: 400 });
 	}
 
+	const categoryId = input.categoryId ?? null;
+	if (categoryId !== null) {
+		if (typeof categoryId !== 'string') {
+			return json({ message: 'Invalid category.' }, { status: 400 });
+		}
+		const category = await db.collection('categories').findOne({ _id: categoryId, userId });
+		if (!category) return json({ message: 'Category not found.' }, { status: 404 });
+	}
+
 	const task = {
 		_id: crypto.randomUUID(),
 		userId,
 		text,
+		categoryId,
 		isDone: false,
 		createdAt: Date.now()
 	};

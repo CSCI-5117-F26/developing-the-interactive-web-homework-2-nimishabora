@@ -2,27 +2,31 @@
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
 
-	let { done = false } = $props();
+	let { done = false, categoryId = null, categoryName = null } = $props();
 	const store = getContext('taskStore');
 	let newText = $state('');
 	let message = $state('');
-	let visibleTasks = $derived(store.tasks.filter((task) => task.isDone === done));
+	let visibleTasks = $derived(
+		store.tasks.filter(
+			(task) => task.isDone === done && (categoryId === null || task.categoryId === categoryId)
+		)
+	);
 
-	function addTask(event) {
+	async function addTask(event) {
 		event.preventDefault();
 		message = '';
 		try {
-			store.add(newText);
+			await store.add(newText, categoryId);
 			newText = '';
 		} catch (error) {
 			message = error.message;
 		}
 	}
 
-	function toggleTask(id) {
+	async function toggleTask(id) {
 		message = '';
 		try {
-			store.toggle(id);
+			await store.toggle(id);
 		} catch (error) {
 			message = error.message;
 		}
@@ -52,7 +56,9 @@
 {#if message}<p class="form-error" role="alert">{message}</p>{/if}
 
 <div class="list-heading">
-	<h2>{done ? 'Completed tasks' : 'Active tasks'}</h2>
+	<h2>
+		{done ? 'Completed tasks' : 'Active tasks'}{categoryName ? ` in ${categoryName}` : ''}
+	</h2>
 </div>
 
 {#if !store.hydrated}

@@ -1,7 +1,30 @@
 <script>
+	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
+	import { getContext, onMount } from 'svelte';
 	import checklistIcon from '#lib/assets/checklist.svg';
+	import { authClient } from '#lib/auth.client.js';
 	let { children, activeNav } = $props();
+	const store = getContext('taskStore');
+	let signOutError = $state('');
+
+	onMount(() => {
+		void store.initialize();
+	});
+
+	async function signOut() {
+		signOutError = '';
+		try {
+			const { error } = await authClient.signOut();
+			if (error) {
+				signOutError = error.message;
+				return;
+			}
+			await goto(resolve('/'));
+		} catch (error) {
+			signOutError = error instanceof Error ? error.message : 'Unable to sign out right now.';
+		}
+	}
 </script>
 
 <div class="workspace">
@@ -16,9 +39,8 @@
 	</aside>
 	<main class="main-content">
 		<header class="topbar">
-			<form method="POST" action="/logout">
-				<button class="sign-out-button" type="submit">Sign out</button>
-			</form>
+			{#if signOutError}<span class="form-error" role="alert">{signOutError}</span>{/if}
+			<button class="sign-out-button" type="button" onclick={signOut}>Sign out</button>
 		</header>
 		{@render children()}
 	</main>

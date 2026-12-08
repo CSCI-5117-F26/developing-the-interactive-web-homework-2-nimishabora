@@ -1,34 +1,31 @@
-const storageKey = 'taskwell-tasks';
+async function request(path, options) {
+	const response = await fetch(path, options);
+	const result = response.status === 204 ? null : await response.json();
 
-function isTask(value) {
-	return (
-		value &&
-		typeof value.id === 'string' &&
-		typeof value.text === 'string' &&
-		typeof value.isDone === 'boolean' &&
-		typeof value.createdAt === 'number'
-	);
+	if (!response.ok) {
+		throw new Error(result.message || 'The request could not be completed.');
+	}
+
+	return result;
 }
 
 export function createTaskStore() {
 	let tasks = $state([]);
+	let categories = $state([]);
 	let hydrated = $state(false);
 	let storageError = $state('');
 
-	function commit(nextTasks) {
-		try {
-			localStorage.setItem(storageKey, JSON.stringify(nextTasks));
-			tasks = nextTasks;
-			storageError = '';
-		} catch (error) {
-			storageError = `Your changes could not be saved in this browser: ${error.message}`;
-			throw error;
-		}
+	function reportError(error) {
+		storageError = error instanceof Error ? error.message : 'The request could not be completed.';
+		throw error;
 	}
 
 	return {
 		get tasks() {
 			return tasks;
+		},
+		get categories() {
+			return categories;
 		},
 		get hydrated() {
 			return hydrated;
@@ -36,45 +33,99 @@ export function createTaskStore() {
 		get storageError() {
 			return storageError;
 		},
-		initialize() {
+		async initialize() {
+			if (hydrated) return;
+
 			try {
-				const stored = localStorage.getItem(storageKey);
-				if (stored) {
-					const parsed = JSON.parse(stored);
-					if (!Array.isArray(parsed) || !parsed.every(isTask)) {
-						throw new Error('Saved tasks are not in the expected format.');
-					}
-					tasks = parsed.sort((a, b) => b.createdAt - a.createdAt);
-				}
-				hydrated = true;
+				const [loadedTasks, loadedCategories] = await Promise.all([
+					request('/api/tasks'),
+					request('/api/categories')
+				]);
+				tasks = loadedTasks;
+				categories = loadedCategories;
+				storageError = '';
 			} catch (error) {
-				storageError = `Saved tasks could not be loaded: ${error.message}`;
+				storageError = `Your data could not be loaded: ${error.message}`;
+			} finally {
 				hydrated = true;
 			}
 		},
-		add(text) {
+		async add(text, categoryId = null) {
 			const normalized = text.trim();
 			if (!normalized) throw new Error('Enter a task before adding it.');
 			if (normalized.length > 5000) throw new Error('Tasks must be 5,000 characters or fewer.');
 
-			commit([
-				{
-					id: crypto.randomUUID(),
-					text: normalized,
-					isDone: false,
-					createdAt: Date.now()
-				},
-				...tasks
-			]);
+			try {
+				const { task } = await request('/api/tasks', {
+					method: 'POST',
+					headers: { 'content-type': 'application/json' },
+					body: JSON.stringify({ text: normalized, categoryId })
+				});
+				tasks = [task, ...tasks];
+				storageError = '';
+			} catch (error) {
+				reportError(error);
+			}
 		},
-		toggle(id) {
-			commit(tasks.map((task) => (task.id === id ? { ...task, isDone: !task.isDone } : task)));
+		async toggle(id) {
+			const task = tasks.find((item) => item.id === id);
+			if (!task) throw new Error('Task not found.');
+
+			try {
+				const { task: updatedTask } = await request(`/api/tasks/${encodeURIComponent(id)}`, {
+					method: 'PATCH',
+					headers: { 'content-type': 'application/json' },
+					body: JSON.stringify({ isDone: !task.isDone })
+				});
+				tasks = tasks.map((item) => (item.id === id ? updatedTask : item));
+				storageError = '';
+			} catch (error) {
+				reportError(error);
+			}
 		},
-		update(id, text) {
+		async update(id, { text, categoryId }) {
 			const normalized = text.trim();
 			if (!normalized) throw new Error('Task text cannot be empty.');
 			if (normalized.length > 5000) throw new Error('Tasks must be 5,000 characters or fewer.');
-			commit(tasks.map((task) => (task.id === id ? { ...task, text: normalized } : task)));
+
+			try {
+				const { task: updatedTask } = await request(`/api/tasks/${encodeURIComponent(id)}`, {
+					method: 'PATCH',
+					headers: { 'content-type': 'application/json' },
+					body: JSON.stringify({ text: normalized, categoryId })
+				});
+				tasks = tasks.map((item) => (item.id === id ? updatedTask : item));
+				storageError = '';
+			} catch (error) {
+				reportError(error);
+			}
+		},
+		async addCategory(name) {
+			const normalized = name.trim();
+			if (!normalized) throw new Error('Enter a category name.');
+			if (normalized.length > 100)
+				throw new Error('Category names must be 100 characters or fewer.');
+
+			try {
+				const { category } = await request('/api/categories', {
+					method: 'POST',
+					headers: { 'content-type': 'application/json' },
+					body: JSON.stringify({ name: normalized })
+				});
+				categories = [...categories, category];
+				storageError = '';
+			} catch (error) {
+				reportError(error);
+			}
+		},
+		async deleteCategory(id) {
+			try {
+				await request(`/api/categories/${encodeURIComponent(id)}`, { method: 'DELETE' });
+				categories = categories.filter((category) => category.id !== id);
+				storageError = '';
+			} catch (error) {
+				reportError(error);
+			}
 		}
 	};
 }
