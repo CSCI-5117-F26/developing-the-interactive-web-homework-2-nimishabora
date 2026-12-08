@@ -1,10 +1,10 @@
 import { defineEnvVars } from '@sveltejs/kit/env';
 
 export const variables = defineEnvVars({
-	MONGO_MONGODB_URI: {
+	MONGODB_URI: {
 		schema: (value) => value
 	},
-	MONGODB_URI: {
+	MONGO_MONGODB_URI: {
 		schema: (value) => value
 	},
 	MONGODB_DATABASE: {
@@ -14,6 +14,7 @@ export const variables = defineEnvVars({
 		schema: (value) => value
 	},
 	BETTER_AUTH_URL: {
+		public: true,
 		schema: (value) => value
 	}
 });
