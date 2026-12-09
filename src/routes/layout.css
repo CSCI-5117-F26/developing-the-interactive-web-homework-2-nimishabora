@@ -483,6 +483,33 @@ a {
 	text-decoration: line-through;
 }
 
+.task-content {
+	min-width: 0;
+	flex: 1;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.task-category-tag {
+	flex: 0 0 auto;
+	max-width: 130px;
+	overflow: hidden;
+	padding: 5px 8px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 650;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.task-category-tag-blue { color: #315d86; background: #dceaf5; }
+.task-category-tag-green { color: #456c3e; background: #dfeada; }
+.task-category-tag-amber { color: #7b601f; background: #f3e8c8; }
+.task-category-tag-rose { color: #844d48; background: #f3ddda; }
+.task-category-tag-violet { color: #62527a; background: #e7e0ef; }
+.task-category-tag-teal { color: #3e716d; background: #d9ebe8; }
+
 .task-edit {
 	flex: 0 0 auto;
 	padding: 7px 9px;
@@ -587,6 +614,76 @@ a {
 	justify-content: center;
 	gap: 24px;
 	padding: 32px;
+}
+
+.sidebar-category-form,
+.sidebar-category-edit {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 6px;
+	margin: 8px 0;
+}
+
+.sidebar-category-edit {
+	grid-template-columns: minmax(0, 1fr) auto auto;
+}
+
+.sidebar-category-form input,
+.sidebar-category-edit input {
+	width: 100%;
+	min-width: 0;
+	height: 34px;
+	padding: 7px 8px;
+	border: 1px solid var(--line);
+	border-radius: 4px;
+	background: white;
+	font-size: 12px;
+}
+
+.sidebar-category-form button,
+.sidebar-category-edit button {
+	min-height: 34px;
+	padding: 6px 8px;
+	color: #43523d;
+	border: 0;
+	border-radius: 4px;
+	background: #e2e8dd;
+	cursor: pointer;
+	font-size: 12px;
+}
+
+.sidebar-category-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto auto;
+	align-items: center;
+}
+
+.sidebar-category-row .sidebar-category {
+	min-width: 0;
+}
+
+.sidebar-category-action {
+	padding: 5px;
+	color: #777d73;
+	border: 0;
+	border-radius: 4px;
+	background: transparent;
+	cursor: pointer;
+	font-size: 11px;
+}
+
+.sidebar-category-action:hover {
+	background: #e2e8dd;
+}
+
+.sidebar-category-delete {
+	font-size: 15px;
+}
+
+.sidebar-category-message {
+	margin: 4px 0;
+	color: #a34436;
+	font-size: 11px;
 }
 
 @media (max-width: 700px) {
@@ -720,5 +817,23 @@ a {
 
 	.task-text {
 		font-size: 13px;
+	}
+
+	.task-content {
+		align-items: flex-start;
+		flex-direction: column;
+		gap: 4px;
+	}
+
+	.task-category-tag {
+		max-width: 180px;
+	}
+
+	.sidebar-category-row {
+		min-width: 150px;
+	}
+
+	.sidebar-category-edit {
+		min-width: 230px;
 	}
 }

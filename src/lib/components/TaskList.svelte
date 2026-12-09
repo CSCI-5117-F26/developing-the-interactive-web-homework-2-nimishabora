@@ -8,6 +8,15 @@
 	const store = getContext('taskStore');
 	let newText = $state('');
 	let message = $state('');
+	const categoryColors = ['blue', 'green', 'amber', 'rose', 'violet', 'teal'];
+
+	/** @param {string} categoryId */
+	function categoryColor(categoryId) {
+		let hash = 0;
+		for (const character of categoryId) hash = (hash * 31 + character.charCodeAt(0)) >>> 0;
+		return categoryColors[hash % categoryColors.length];
+	}
+
 	let visibleTasks = $derived(
 		store.tasks.filter(
 			(/** @type {Task} */ task) =>
@@ -81,9 +90,17 @@
 				>
 					{task.isDone ? '✓' : ''}
 				</button>
-				<a class="task-text" href={resolve('/todo/[id]', { id: task.id })}>
-					<span>{task.text}</span>
-				</a>
+				<div class="task-content">
+					<a class="task-text" href={resolve('/todo/[id]', { id: task.id })}>
+						<span>{task.text}</span>
+					</a>
+					{#if task.categoryId}
+						{@const category = store.categories.find((/** @type {{ id: string, name: string }} */ item) => item.id === task.categoryId)}
+						{#if category}
+							<a class={`task-category-tag task-category-tag-${categoryColor(category.id)}`} href={resolve('/todos/[category]', { category: category.id })}>{category.name}</a>
+						{/if}
+					{/if}
+				</div>
 				<a
 					class="task-edit"
 					href={resolve('/todo/[id]', { id: task.id })}

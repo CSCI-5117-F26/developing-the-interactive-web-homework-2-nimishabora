@@ -132,6 +132,23 @@ export function createTaskStore() {
 				throw error;
 			}
 		},
+		async updateCategory(id, name) {
+			const normalized = name.trim();
+			if (!normalized) throw new Error('Enter a category name.');
+			if (normalized.length > 100) throw new Error('Category names must be 100 characters or fewer.');
+
+			try {
+				await request(`/api/categories/${encodeURIComponent(id)}`, {
+					method: 'PATCH',
+					headers: { 'content-type': 'application/json' },
+					body: JSON.stringify({ name: normalized })
+				});
+				categories = await request('/api/categories');
+				storageError = '';
+			} catch (error) {
+				reportError(error);
+			}
+		},
 		async deleteCategory(id) {
 			try {
 				await request(`/api/categories/${encodeURIComponent(id)}`, { method: 'DELETE' });
