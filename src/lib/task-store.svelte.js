@@ -1,9 +1,5 @@
-async function request(path, options = {}) {
-	const response = await fetch(path, {
-		...options,
-		cache: 'no-store',
-		credentials: 'same-origin'
-	});
+async function request(path, options) {
+	const response = await fetch(path, options);
 	const result = response.status === 204 ? null : await response.json();
 
 	if (!response.ok) {
@@ -36,12 +32,6 @@ export function createTaskStore() {
 		},
 		get storageError() {
 			return storageError;
-		},
-		reset() {
-			tasks = [];
-			categories = [];
-			hydrated = false;
-			storageError = '';
 		},
 		async initialize() {
 			if (hydrated) return;
@@ -117,33 +107,12 @@ export function createTaskStore() {
 				throw new Error('Category names must be 100 characters or fewer.');
 
 			try {
-				await request('/api/categories', {
+				const { category } = await request('/api/categories', {
 					method: 'POST',
 					headers: { 'content-type': 'application/json' },
 					body: JSON.stringify({ name: normalized })
 				});
-				categories = await request('/api/categories');
-				storageError = '';
-			} catch (error) {
-				try {
-					categories = await request('/api/categories');
-					storageError = '';
-				} catch {}
-				throw error;
-			}
-		},
-		async updateCategory(id, name) {
-			const normalized = name.trim();
-			if (!normalized) throw new Error('Enter a category name.');
-			if (normalized.length > 100) throw new Error('Category names must be 100 characters or fewer.');
-
-			try {
-				await request(`/api/categories/${encodeURIComponent(id)}`, {
-					method: 'PATCH',
-					headers: { 'content-type': 'application/json' },
-					body: JSON.stringify({ name: normalized })
-				});
-				categories = await request('/api/categories');
+				categories = [...categories, category];
 				storageError = '';
 			} catch (error) {
 				reportError(error);
@@ -152,10 +121,7 @@ export function createTaskStore() {
 		async deleteCategory(id) {
 			try {
 				await request(`/api/categories/${encodeURIComponent(id)}`, { method: 'DELETE' });
-				categories = await request('/api/categories');
-				tasks = tasks.map((task) =>
-					task.categoryId === id ? { ...task, categoryId: null } : task
-				);
+				categories = categories.filter((category) => category.id !== id);
 				storageError = '';
 			} catch (error) {
 				reportError(error);

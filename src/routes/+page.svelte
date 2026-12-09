@@ -3,9 +3,6 @@
 	import { resolve } from '$app/paths';
 	import checklistIcon from '#lib/assets/checklist.svg';
 	import { authClient } from '#lib/auth.client.js';
-	import { getContext } from 'svelte';
-
-	const store = getContext('taskStore');
 
 	let mode = $state('signin');
 	let name = $state('');
@@ -28,7 +25,6 @@
 				message = result.error.message;
 				return;
 			}
-			store.reset();
 			await goto(resolve('/todos'));
 		} catch (error) {
 			message = error instanceof Error ? error.message : 'Unable to sign in right now.';
