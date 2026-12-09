@@ -1,6 +1,7 @@
 <script>
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import { getContext, onMount } from 'svelte';
 	import checklistIcon from '#lib/assets/checklist.svg';
 	import { authClient } from '#lib/auth.client.js';
@@ -50,7 +51,11 @@
 			<nav class="sidebar-categories" aria-label="Categories">
 				<p class="sidebar-section-label">Categories</p>
 				{#each store.categories as category (category.id)}
-					<a class="sidebar-category" href={resolve('/todos/[category]', { category: category.id })}>
+					<a
+						class="sidebar-category"
+						class:active={page.params.category === category.id}
+						href={resolve('/todos/[category]', { category: category.id })}
+					>
 						<span class={`category-tag category-tag-${categoryColor(category.id)}`}></span>
 						<span>{category.name}</span>
 					</a>

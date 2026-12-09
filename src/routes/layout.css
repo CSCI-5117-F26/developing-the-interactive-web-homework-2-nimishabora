@@ -221,6 +221,11 @@ a {
 	gap: 9px;
 }
 
+.sidebar-category.active {
+	color: #30382d;
+	background: #e2e8dd;
+}
+
 .category-tag {
 	width: 9px;
 	height: 9px;
@@ -478,6 +483,19 @@ a {
 	text-decoration: line-through;
 }
 
+.task-edit {
+	flex: 0 0 auto;
+	padding: 7px 9px;
+	color: #59614f;
+	border-radius: 4px;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.task-edit:hover {
+	background: #eef0eb;
+}
+
 .empty-state {
 	padding: 18px 0;
 	color: #686e65;
@@ -572,6 +590,20 @@ a {
 }
 
 @media (max-width: 700px) {
+	.landing {
+		grid-template-columns: 1fr;
+	}
+
+	.login-main {
+		min-width: 0;
+	}
+
+	.login-content {
+		width: 100%;
+		padding-right: 18px;
+		padding-left: 18px;
+	}
+
 	.workspace {
 		grid-template-columns: 1fr;
 	}
@@ -597,7 +629,8 @@ a {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 12px;
+		flex-wrap: wrap;
+		gap: 8px 12px;
 		padding: 10px 16px;
 		border-right: 0;
 		border-bottom: 1px solid var(--line);
@@ -613,13 +646,38 @@ a {
 		height: 27px;
 	}
 
-	.sidebar nav {
+	.sidebar nav:not(.sidebar-categories) {
 		display: flex;
 	}
 
-	.sidebar nav a {
+	.sidebar nav:not(.sidebar-categories) a {
 		padding: 8px;
 		font-size: 12px;
+	}
+
+	.sidebar-categories {
+		width: 100%;
+		max-width: 100%;
+		margin-top: 2px;
+		padding-top: 8px;
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: max-content;
+		gap: 4px;
+		overflow-x: auto;
+	}
+
+	.sidebar-section-label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+	}
+
+	.sidebar-category {
+		min-height: 36px;
+		white-space: nowrap;
 	}
 
 	.topbar {
@@ -634,5 +692,33 @@ a {
 	.category-form {
 		align-items: stretch;
 		flex-direction: column;
+	}
+
+	.category-form .button {
+		width: 100%;
+	}
+
+	.composer {
+		align-items: center;
+		flex-wrap: wrap;
+		padding: 8px;
+	}
+
+	.composer input {
+		min-height: 36px;
+		flex-basis: calc(100% - 34px);
+	}
+
+	.composer .button {
+		width: 100%;
+	}
+
+	.task-list li {
+		min-height: 58px;
+		gap: 8px;
+	}
+
+	.task-text {
+		font-size: 13px;
 	}
 }

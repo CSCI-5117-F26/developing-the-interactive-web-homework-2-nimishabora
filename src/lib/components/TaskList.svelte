@@ -84,6 +84,13 @@
 				<a class="task-text" href={resolve('/todo/[id]', { id: task.id })}>
 					<span>{task.text}</span>
 				</a>
+				<a
+					class="task-edit"
+					href={resolve('/todo/[id]', { id: task.id })}
+					aria-label={`Edit ${task.text}`}
+				>
+					Edit
+				</a>
 			</li>
 		{/each}
 	</ul>
