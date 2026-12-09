@@ -1,5 +1,9 @@
-async function request(path, options) {
-	const response = await fetch(path, options);
+async function request(path, options = {}) {
+	const response = await fetch(path, {
+		...options,
+		cache: 'no-store',
+		credentials: 'same-origin'
+	});
 	const result = response.status === 204 ? null : await response.json();
 
 	if (!response.ok) {
@@ -32,6 +36,12 @@ export function createTaskStore() {
 		},
 		get storageError() {
 			return storageError;
+		},
+		reset() {
+			tasks = [];
+			categories = [];
+			hydrated = false;
+			storageError = '';
 		},
 		async initialize() {
 			if (hydrated) return;
