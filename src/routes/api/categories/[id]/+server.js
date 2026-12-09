@@ -10,5 +10,10 @@ export async function DELETE({ params, locals }) {
 		return json({ message: 'Category not found.' }, { status: 404 });
 	}
 
+	await db.collection('tasks').updateMany(
+		{ userId, categoryId: params.id },
+		{ $set: { categoryId: null } }
+	);
+
 	return new Response(null, { status: 204 });
 }

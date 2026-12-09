@@ -1,4 +1,6 @@
 <script>
+	/** @typedef {{ id: string, text: string, isDone: boolean, categoryId: string | null }} Task */
+
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
 
@@ -8,10 +10,12 @@
 	let message = $state('');
 	let visibleTasks = $derived(
 		store.tasks.filter(
-			(task) => task.isDone === done && (categoryId === null || task.categoryId === categoryId)
+			(/** @type {Task} */ task) =>
+				task.isDone === done && (categoryId === null || task.categoryId === categoryId)
 		)
 	);
 
+	/** @param {SubmitEvent} event */
 	async function addTask(event) {
 		event.preventDefault();
 		message = '';
@@ -19,16 +23,17 @@
 			await store.add(newText, categoryId);
 			newText = '';
 		} catch (error) {
-			message = error.message;
+			message = error instanceof Error ? error.message : 'Unable to add the task.';
 		}
 	}
 
+	/** @param {string} id */
 	async function toggleTask(id) {
 		message = '';
 		try {
 			await store.toggle(id);
 		} catch (error) {
-			message = error.message;
+			message = error instanceof Error ? error.message : 'Unable to update the task.';
 		}
 	}
 </script>

@@ -201,6 +201,40 @@ a {
 	background: #e2e8dd;
 }
 
+.sidebar-categories {
+	margin-top: 22px;
+	padding-top: 16px;
+	border-top: 1px solid var(--line);
+}
+
+.sidebar-section-label {
+	margin: 0 12px 7px;
+	color: #858a81;
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+}
+
+.sidebar-category {
+	display: flex !important;
+	align-items: center;
+	gap: 9px;
+}
+
+.category-tag {
+	width: 9px;
+	height: 9px;
+	flex: 0 0 auto;
+	border-radius: 50%;
+}
+
+.category-tag-blue { background: #6698cf; }
+.category-tag-green { background: #78a66d; }
+.category-tag-amber { background: #d3a84c; }
+.category-tag-rose { background: #ca7e77; }
+.category-tag-violet { background: #9a82b8; }
+.category-tag-teal { background: #58a8a1; }
+
 .topbar {
 	display: flex;
 	min-height: 62px;

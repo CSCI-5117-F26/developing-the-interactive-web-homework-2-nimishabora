@@ -33,12 +33,6 @@ export function createTaskStore() {
 		get storageError() {
 			return storageError;
 		},
-		reset() {
-			tasks = [];
-			categories = [];
-			hydrated = false;
-			storageError = '';
-		},
 		async initialize() {
 			if (hydrated) return;
 
@@ -128,6 +122,9 @@ export function createTaskStore() {
 			try {
 				await request(`/api/categories/${encodeURIComponent(id)}`, { method: 'DELETE' });
 				categories = categories.filter((category) => category.id !== id);
+				tasks = tasks.map((task) =>
+					task.categoryId === id ? { ...task, categoryId: null } : task
+				);
 				storageError = '';
 			} catch (error) {
 				reportError(error);
