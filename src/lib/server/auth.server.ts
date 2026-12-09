@@ -12,7 +12,7 @@ export const auth = betterAuth({
   trustedOrigins: [
     "http://localhost:5173",
     "http://localhost:5174",
-    "https://developing-the-interactive-web-h-git-491ca4-nimisha-s-workspace.vercel.app",
+    "https://developing-the-interactive-web-home-five.vercel.app",
   ],
   
   advanced: {
