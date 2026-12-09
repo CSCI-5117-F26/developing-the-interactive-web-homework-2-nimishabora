@@ -107,21 +107,25 @@ export function createTaskStore() {
 				throw new Error('Category names must be 100 characters or fewer.');
 
 			try {
-				const { category } = await request('/api/categories', {
+				await request('/api/categories', {
 					method: 'POST',
 					headers: { 'content-type': 'application/json' },
 					body: JSON.stringify({ name: normalized })
 				});
-				categories = [...categories, category];
+				categories = await request('/api/categories');
 				storageError = '';
 			} catch (error) {
-				reportError(error);
+				try {
+					categories = await request('/api/categories');
+					storageError = '';
+				} catch {}
+				throw error;
 			}
 		},
 		async deleteCategory(id) {
 			try {
 				await request(`/api/categories/${encodeURIComponent(id)}`, { method: 'DELETE' });
-				categories = categories.filter((category) => category.id !== id);
+				categories = await request('/api/categories');
 				tasks = tasks.map((task) =>
 					task.categoryId === id ? { ...task, categoryId: null } : task
 				);
