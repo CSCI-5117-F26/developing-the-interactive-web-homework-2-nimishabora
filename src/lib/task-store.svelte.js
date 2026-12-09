@@ -33,6 +33,12 @@ export function createTaskStore() {
 		get storageError() {
 			return storageError;
 		},
+		reset() {
+			tasks = [];
+			categories = [];
+			hydrated = false;
+			storageError = '';
+		},
 		async initialize() {
 			if (hydrated) return;
 
