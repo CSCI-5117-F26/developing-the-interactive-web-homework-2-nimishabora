@@ -1,6 +1,6 @@
 <script>
-	import TaskList from '#lib/components/TaskList.svelte';
-	import Workspace from '#lib/components/Workspace.svelte';
+	import TaskList from '#lib/components/task-list.svelte';
+	import Workspace from '#lib/components/workspace.svelte';
 </script>
 
 <svelte:head>

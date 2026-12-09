@@ -2,7 +2,7 @@
 	import { getContext } from 'svelte';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
-	import Workspace from '#lib/components/Workspace.svelte';
+	import Workspace from '#lib/components/workspace.svelte';
 
 	const store = getContext('taskStore');
 	let taskId = $derived(page.params.id);

@@ -2,8 +2,8 @@
 	import { getContext } from 'svelte';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
-	import TaskList from '#lib/components/TaskList.svelte';
-	import Workspace from '#lib/components/Workspace.svelte';
+	import TaskList from '#lib/components/task-list.svelte';
+	import Workspace from '#lib/components/workspace.svelte';
 
 	const store = getContext('taskStore');
 	let categoryId = $derived(page.params.category);
