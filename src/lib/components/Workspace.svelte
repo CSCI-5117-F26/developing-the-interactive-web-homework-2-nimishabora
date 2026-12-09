@@ -31,6 +31,7 @@
 				signOutError = error.message || 'Unable to sign out right now.';
 				return;
 			}
+			store.reset();
 			await goto(resolve('/'));
 		} catch (error) {
 			signOutError = error instanceof Error ? error.message : 'Unable to sign out right now.';
